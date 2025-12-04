@@ -1,0 +1,11 @@
+services:
+  gemini-cli:
+    image: node:25.1.0-bookworm-slim
+    container_name: gemini-gemini-cli-1
+    user: root
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+    volumes:
+      - ./entrypoint.sh:/tmp/entrypoint.sh:ro
+    entrypoint: /tmp/entrypoint.sh
+
